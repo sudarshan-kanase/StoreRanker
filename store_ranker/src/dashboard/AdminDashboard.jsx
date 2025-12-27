@@ -27,6 +27,30 @@ export default function AdminDashboard() {
     const res = await axios.get("/admin/ratings/chart");
     setChartData(res.data);
   };
+  const exportUsersCSV = async () => {
+  try {
+    const res = await axios.get("/admin/export/users", {
+      responseType: "blob", // 🔥 IMPORTANT
+    });
+
+    const blob = new Blob([res.data], { type: "text/csv" });
+    const url = window.URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "users.csv";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    window.URL.revokeObjectURL(url);
+  // eslint-disable-next-line no-unused-vars
+  } catch (err) {
+    alert("Failed to export users CSV");
+  }
+};
+
 
   return (
     <div className="d-flex">
@@ -37,18 +61,16 @@ export default function AdminDashboard() {
         <div className="d-flex align-items-center justify-content-between mb-4">
           <div>
             <h2 className="fw-bold mb-1">Admin Dashboard</h2>
-            <p className="text-muted mb-0">
-              Overview & analytics
-            </p>
+            <p className="text-muted mb-0">Overview & analytics</p>
           </div>
 
           {/* Actions */}
-          <a
-            href="http://localhost:3000/api/admin/export/users"
+          <button
             className="btn btn-success d-flex align-items-center gap-2"
+            onClick={exportUsersCSV}
           >
             ⬇️ Export Users CSV
-          </a>
+          </button>
         </div>
 
         {/* Stats */}
