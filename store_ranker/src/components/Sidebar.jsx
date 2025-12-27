@@ -1,8 +1,10 @@
 import { NavLink, useNavigate } from "react-router-dom";
+import useTheme from "../hooks/useTheme";
 
 export default function Sidebar() {
   const role = localStorage.getItem("role");
   const navigate = useNavigate();
+  const { theme, toggleTheme } = useTheme();
 
   const logout = () => {
     localStorage.clear();
@@ -30,7 +32,6 @@ export default function Sidebar() {
       {/* Menu */}
       <ul className="nav nav-pills flex-column gap-1">
 
-        {/* ADMIN MENU */}
         {role === "ADMIN" && (
           <>
             <li className="nav-item">
@@ -38,19 +39,16 @@ export default function Sidebar() {
                 📊 Dashboard
               </NavLink>
             </li>
-
             <li className="nav-item">
               <NavLink to="/admin/stores" className={navClass}>
                 🏬 Stores
               </NavLink>
             </li>
-
             <li className="nav-item">
               <NavLink to="/admin/users" className={navClass}>
                 👥 Users
               </NavLink>
             </li>
-
             <li className="nav-item">
               <NavLink to="/admin/add-store" className={navClass}>
                 ➕ Add Store
@@ -59,7 +57,6 @@ export default function Sidebar() {
           </>
         )}
 
-        {/* USER MENU */}
         {role === "USER" && (
           <li className="nav-item">
             <NavLink to="/user" className={navClass}>
@@ -68,7 +65,6 @@ export default function Sidebar() {
           </li>
         )}
 
-        {/* OWNER MENU */}
         {role === "OWNER" && (
           <li className="nav-item">
             <NavLink to="/owner" className={navClass}>
@@ -77,7 +73,7 @@ export default function Sidebar() {
           </li>
         )}
 
-        {/* ================= PROFILE (ALL ROLES) ================= */}
+        {/* PROFILE */}
         <li className="nav-item mt-2">
           <NavLink to="/profile" className={navClass}>
             👤 My Profile
@@ -85,10 +81,20 @@ export default function Sidebar() {
         </li>
       </ul>
 
-      {/* Logout */}
-      <div className="mt-auto pt-4">
+      {/* THEME TOGGLE */}
+      <div className="mt-3">
         <button
           className="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2"
+          onClick={toggleTheme}
+        >
+          {theme === "light" ? "🌙 Dark Mode" : "☀️ Light Mode"}
+        </button>
+      </div>
+
+      {/* LOGOUT */}
+      <div className="mt-auto pt-4">
+        <button
+          className="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2"
           onClick={logout}
         >
           🚪 Logout
