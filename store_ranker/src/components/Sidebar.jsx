@@ -9,6 +9,11 @@ export default function Sidebar() {
     navigate("/", { replace: true });
   };
 
+  const navClass = ({ isActive }) =>
+    `nav-link d-flex align-items-center gap-2 ${
+      isActive ? "active bg-primary fw-semibold" : "text-white"
+    }`;
+
   return (
     <div
       className="bg-dark text-white d-flex flex-column p-3 shadow"
@@ -29,61 +34,25 @@ export default function Sidebar() {
         {role === "ADMIN" && (
           <>
             <li className="nav-item">
-              <NavLink
-                to="/admin"
-                className={({ isActive }) =>
-                  `nav-link d-flex align-items-center gap-2 ${
-                    isActive
-                      ? "active bg-primary fw-semibold"
-                      : "text-white"
-                  }`
-                }
-              >
+              <NavLink to="/admin" className={navClass}>
                 📊 Dashboard
               </NavLink>
             </li>
 
             <li className="nav-item">
-              <NavLink
-                to="/admin/stores"
-                className={({ isActive }) =>
-                  `nav-link d-flex align-items-center gap-2 ${
-                    isActive
-                      ? "active bg-primary fw-semibold"
-                      : "text-white"
-                  }`
-                }
-              >
+              <NavLink to="/admin/stores" className={navClass}>
                 🏬 Stores
               </NavLink>
             </li>
 
             <li className="nav-item">
-              <NavLink
-                to="/admin/users"
-                className={({ isActive }) =>
-                  `nav-link d-flex align-items-center gap-2 ${
-                    isActive
-                      ? "active bg-primary fw-semibold"
-                      : "text-white"
-                  }`
-                }
-              >
+              <NavLink to="/admin/users" className={navClass}>
                 👥 Users
               </NavLink>
             </li>
 
             <li className="nav-item">
-              <NavLink
-                to="/admin/add-store"
-                className={({ isActive }) =>
-                  `nav-link d-flex align-items-center gap-2 ${
-                    isActive
-                      ? "active bg-primary fw-semibold"
-                      : "text-white"
-                  }`
-                }
-              >
+              <NavLink to="/admin/add-store" className={navClass}>
                 ➕ Add Store
               </NavLink>
             </li>
@@ -93,16 +62,7 @@ export default function Sidebar() {
         {/* USER MENU */}
         {role === "USER" && (
           <li className="nav-item">
-            <NavLink
-              to="/user"
-              className={({ isActive }) =>
-                `nav-link d-flex align-items-center gap-2 ${
-                  isActive
-                    ? "active bg-primary fw-semibold"
-                    : "text-white"
-                }`
-              }
-            >
+            <NavLink to="/user" className={navClass}>
               🛒 Store List
             </NavLink>
           </li>
@@ -111,23 +71,21 @@ export default function Sidebar() {
         {/* OWNER MENU */}
         {role === "OWNER" && (
           <li className="nav-item">
-            <NavLink
-              to="/owner"
-              className={({ isActive }) =>
-                `nav-link d-flex align-items-center gap-2 ${
-                  isActive
-                    ? "active bg-primary fw-semibold"
-                    : "text-white"
-                }`
-              }
-            >
+            <NavLink to="/owner" className={navClass}>
               ⭐ Ratings Dashboard
             </NavLink>
           </li>
         )}
+
+        {/* ================= PROFILE (ALL ROLES) ================= */}
+        <li className="nav-item mt-2">
+          <NavLink to="/profile" className={navClass}>
+            👤 My Profile
+          </NavLink>
+        </li>
       </ul>
 
-      {/* Spacer */}
+      {/* Logout */}
       <div className="mt-auto pt-4">
         <button
           className="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2"

@@ -11,6 +11,7 @@ import StoreListAdmin from "./pages/StoreListAdmin";
 import UserList from "./pages/UserList";
 import AddStore from "./pages/AddStore";
 
+import Profile from "./pages/Profile";
 import ProtectedRoute from "./auth/ProtectedRoute";
 
 export default function App() {
@@ -74,6 +75,15 @@ export default function App() {
           element={
             <ProtectedRoute role="OWNER">
               <OwnerDashboard />
+            </ProtectedRoute>
+          }
+        />
+        {/* ================= profile ROUTES ================= */}
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <Profile />
             </ProtectedRoute>
           }
         />
