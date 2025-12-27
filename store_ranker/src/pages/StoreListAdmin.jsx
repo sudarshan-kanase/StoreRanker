@@ -90,7 +90,7 @@ export default function StoreListAdmin() {
                 <table className="table table-hover align-middle mb-0">
                   <thead className="table-light">
                     <tr>
-                      <th style={{ width: "60px" }}>#</th>
+                      <th style={{ width: "60px" }}>Sr</th>
                       <th>Name</th>
                       <th>Email</th>
                       <th>Address</th>

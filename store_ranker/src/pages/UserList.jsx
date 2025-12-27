@@ -108,7 +108,7 @@ export default function UserList() {
           <table className="table table-bordered table-hover">
             <thead className="table-dark">
               <tr>
-                <th>#</th>
+                <th>Sr</th>
                 <th>Name</th>
                 <th>Email</th>
                 <th>Address</th>
